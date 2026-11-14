@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qtsocle"
+description = "Socle commun des applications de bureau PyQt6 / pyqtgraph"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+    "PyQt6>=6.4",
+    "pyqtgraph>=0.13",
+    "pyqtdarktheme>=2.1",
+    "darkdetect",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6"]
+dev = ["pytest>=8", "pyinstaller>=6"]
+
+[tool.setuptools.dynamic]
+version = {attr = "qtsocle.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qtsocle = ["icons/*.svg", "ui/*.ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# avertissement de PyQt6 6.4 sous Python 3.11, sans effet
+filterwarnings = ["ignore:sipPyTypeDict:DeprecationWarning"]
+markers = ["exe: construit un exécutable PyInstaller (lent, lancé avec --exe)"]
