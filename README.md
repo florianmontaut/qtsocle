@@ -12,6 +12,7 @@ CoolingTool...) : ce qui est identique d'une application à l'autre vit ici, une
 | `qtsocle.settings` | Réglages enregistrés en JSON |
 | `qtsocle.testing` | Outils des tests d'interface, sans écran |
 | `qtsocle.build` | Construction de l'exécutable en un seul fichier (PyInstaller) |
+| `qtsocle.jupyter` | JupyterLab local et privé dans la fenêtre (optionnel, voir plus bas) |
 
 ## Installer
 
@@ -57,11 +58,27 @@ la valeur par défaut est dans ce dossier.
 moon, open, play, redo, save, settings, stop, table, trash, undo. Les SVG sont tracés en
 `currentColor` et teintés à la couleur du thème.
 
+## JupyterLab dans la fenêtre
+
+`qtsocle.jupyter` lance un serveur JupyterLab en tâche de fond et l'affiche dans une vue
+web (`JupyterView`). Installation : `pip install -e .[jupyter]` (PyQt6-WebEngine) et
+`pip install jupyterlab` dans l'environnement qui le lance. Le module s'importe dans
+`main.py` **avant** `app.run` (QtWebEngine doit être chargé avant l'application Qt).
+
+Tout reste sur le poste : serveur lié à `127.0.0.1`, jeton aléatoire passé par
+`JUPYTER_TOKEN`, nouvelles / mises à jour / gestionnaire d'extensions coupés,
+configuration Jupyter privée dans `<données>\jupyter\`, vue web sans cache disque. Les
+liens vers d'autres sites s'ouvrent dans le navigateur du poste.
+
+JupyterLab n'est pas embarqué dans l'exécutable : celui-ci lance l'interpréteur d'un
+environnement où il est installé (option `python` de `JupyterServer`).
+
 ## Tests
 
 ```
 python -m pytest            # rapides
 python -m pytest --exe      # construit aussi un exécutable d'essai et le lance (2 min)
+python -m pytest --jupyter  # lance aussi un vrai serveur JupyterLab (30 s)
 ```
 
 ## Versions

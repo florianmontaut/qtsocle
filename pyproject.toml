@@ -17,6 +17,9 @@ dependencies = [
 
 [project.optional-dependencies]
 build = ["pyinstaller>=6"]
+# vue JupyterLab (qtsocle.jupyter) : même version que PyQt6 ; JupyterLab lui-même est
+# installé dans l'environnement Python qui le lance
+jupyter = ["PyQt6-WebEngine>=6.4"]
 dev = ["pytest>=8", "pyinstaller>=6"]
 
 [tool.setuptools.dynamic]
@@ -33,4 +36,7 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 # avertissement de PyQt6 6.4 sous Python 3.11, sans effet
 filterwarnings = ["ignore:sipPyTypeDict:DeprecationWarning"]
-markers = ["exe: construit un exécutable PyInstaller (lent, lancé avec --exe)"]
+markers = [
+    "exe: construit un exécutable PyInstaller (lent, lancé avec --exe)",
+    "jupyter: lance un vrai serveur JupyterLab (lent, lancé avec --jupyter)",
+]

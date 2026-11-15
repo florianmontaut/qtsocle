@@ -8,5 +8,6 @@ qtsocle : socle commun des applications de bureau PyQt6 / pyqtgraph.
     settings        réglages enregistrés en JSON
     testing         outils des tests d'interface (sans écran)
     build           construction de l'exécutable (PyInstaller)
+    jupyter         JupyterLab local et privé dans la fenêtre (optionnel : qtsocle[jupyter])
 """
 __version__ = "0.1.0"
