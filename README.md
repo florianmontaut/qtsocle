@@ -39,6 +39,15 @@ python -m pytest tests
 build_exe.bat
 ```
 
+## Exécutable
+
+`python -m qtsocle.build main.py --name MonAppli ...` construit `dist\MonAppli.exe`, un seul
+fichier facile à copier, mais qui se décompresse dans un dossier temporaire à chaque
+lancement : démarrage de plusieurs secondes, plus long encore si l'antivirus analyse les
+fichiers décompressés. Avec `--onedir`, le résultat est `dist\MonAppli\` (le .exe et son
+dossier `_internal`) : rien à décompresser, démarrage rapide. C'est alors le dossier
+entier qui se copie ou se zippe ; le .exe seul ne démarre pas.
+
 ## Où vont les données
 
 | Lancement | Réglages, librairie, journal des erreurs |
@@ -61,7 +70,7 @@ moon, open, play, redo, save, settings, stop, table, trash, undo. Les SVG sont t
 
 ```
 python -m pytest            # rapides
-python -m pytest --exe      # construit aussi un exécutable d'essai et le lance (2 min)
+python -m pytest --exe      # construit aussi deux exécutables d'essai (un fichier, dossier) et les lance (4 min)
 ```
 
 ## Versions

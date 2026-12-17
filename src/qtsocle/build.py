@@ -1,13 +1,18 @@
 # qtsocle/build.py
 """
-Construction de l'exécutable d'une application (PyInstaller, un seul fichier .exe).
+Construction de l'exécutable d'une application (PyInstaller).
 
     python -m qtsocle.build main.py --name MonAppli --icon ressources/icons/icon.ico
-                                    --data ressources
+                                    --data ressources [--onedir]
 
-Résultat : dist/MonAppli.exe, à côté de main.py. Les ressources de qtsocle (icônes, .ui)
-sont embarquées d'office ; chaque --data embarque un dossier de l'application, au même
-chemin relatif que dans les sources.
+Résultat, à côté de main.py :
+    - par défaut, dist/MonAppli.exe, un seul fichier : il se décompresse dans un dossier
+      temporaire à chaque lancement (démarrage lent, plusieurs secondes, antivirus) ;
+    - avec --onedir, dist/MonAppli/MonAppli.exe et son dossier _internal : rien à
+      décompresser, démarrage rapide ; c'est le dossier dist/MonAppli entier qui se
+      distribue (le .exe seul ne démarre pas).
+Les ressources de qtsocle (icônes, .ui) sont embarquées d'office ; chaque --data embarque
+un dossier de l'application, au même chemin relatif que dans les sources.
 """
 import argparse
 import os
@@ -19,10 +24,14 @@ PACKAGE_PARENT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def command(script, name: str, icon=None, data=(), console: bool = False,
-            extra=()) -> list:
-    """Ligne de commande PyInstaller (script et dossiers relatifs au dossier du script)."""
+            extra=(), onedir: bool = False) -> list:
+    """
+    Ligne de commande PyInstaller (script et dossiers relatifs au dossier du script).
+    onedir : exécutable et dossier de ses fichiers, au lieu d'un seul fichier.
+    """
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-           "--onefile", "--console" if console else "--windowed",
+           "--onedir" if onedir else "--onefile",
+           "--console" if console else "--windowed",
            "--name", name,
            "--paths", str(PACKAGE_PARENT),
            "--collect-data", "qtsocle"]
@@ -34,19 +43,25 @@ def command(script, name: str, icon=None, data=(), console: bool = False,
     return cmd + list(extra) + [str(script)]
 
 
+def executable_path(root, name: str, onedir: bool = False) -> pathlib.Path:
+    """Chemin de l'exécutable construit dans root/dist."""
+    suffix = ".exe" if sys.platform == "win32" else ""
+    dist = pathlib.Path(root) / "dist"
+    return (dist / name if onedir else dist) / f"{name}{suffix}"
+
+
 def build(script, name: str, icon=None, data=(), console: bool = False,
-          extra=()) -> pathlib.Path:
-    """Construit l'exécutable et renvoie son chemin."""
+          extra=(), onedir: bool = False) -> pathlib.Path:
+    """Construit l'exécutable et renvoie son chemin (voir command pour onedir)."""
     script = pathlib.Path(script).resolve()
     root = script.parent
     env = dict(os.environ)
     # qtsocle lancé depuis ses sources (non installé) : visible de PyInstaller
     env["PYTHONPATH"] = os.pathsep.join(
         [str(PACKAGE_PARENT)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
-    subprocess.run(command(script.name, name, icon, data, console, extra),
+    subprocess.run(command(script.name, name, icon, data, console, extra, onedir),
                    cwd=root, env=env, check=True)
-    suffix = ".exe" if sys.platform == "win32" else ""
-    return root / "dist" / f"{name}{suffix}"
+    return executable_path(root, name, onedir)
 
 
 def main(argv=None) -> int:
@@ -59,8 +74,12 @@ def main(argv=None) -> int:
                         help="dossier de ressources à embarquer (répétable)")
     parser.add_argument("--console", action="store_true",
                         help="garde une console (mise au point)")
+    parser.add_argument("--onedir", action="store_true",
+                        help="exécutable et dossier de ses fichiers (démarrage rapide) "
+                             "au lieu d'un seul fichier")
     args, extra = parser.parse_known_args(argv)
-    path = build(args.script, args.name, args.icon, args.data, args.console, extra)
+    path = build(args.script, args.name, args.icon, args.data, args.console, extra,
+                 onedir=args.onedir)
     print(f"Exécutable : {path}")
     return 0
 
