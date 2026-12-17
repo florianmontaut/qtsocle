@@ -16,7 +16,7 @@ Dépôt : https://github.com/florianmontaut/qtsocle (branche `main`).
 - Python 3.11, PyQt6 6.4.2, pyqtgraph 0.13.3, pyqtdarktheme 2.1.0, PyInstaller 6, pytest.
 - Interpréteur du poste : `..\..\env\Scripts\python.exe`.
 - Tests : `python -m pytest` (rapides), `python -m pytest --exe` (construit et lance un
-  exécutable d'essai, 2 minutes). À relancer avec `--exe` après toute modification de
+  exécutable d'essai par mode, un fichier et dossier, 4 minutes). À relancer avec `--exe` après toute modification de
   `build.py`, `paths.py`, `app.py` ou du template.
 
 ## Architecture
@@ -26,6 +26,9 @@ Dépôt : https://github.com/florianmontaut/qtsocle (branche `main`).
 - `template/` : squelette d'application, avec `__APP_NAME__` à la place du nom.
   `gitignore.txt` y devient `.gitignore` dans le projet créé.
 - `new_project.py` : crée un projet à partir du template.
+- `build.py` : PyInstaller, un seul fichier par défaut ; `--onedir` (0.2.0, argument
+  `onedir` de `build` / `command`, `executable_path`) : dossier `dist/<nom>/`, démarrage
+  rapide (pas de décompression à chaque lancement). TektroWizard l'utilise.
 - `tests/` : `test_template.py` crée un vrai projet et lance ses tests, son démarrage et
   (avec `--exe`) son exécutable.
 

@@ -72,10 +72,12 @@ def test_le_projet_cree_demarre_et_se_ferme(tmp_path):
 
 
 @pytest.mark.exe
-def test_executable_du_projet_cree(tmp_path):
+@pytest.mark.parametrize("onedir", [False, True], ids=["un_fichier", "dossier"])
+def test_executable_du_projet_cree(tmp_path, onedir):
     folder = new_project.create("EssaiAppli", tmp_path / "EssaiAppli")
     exe = build.build(folder / "main.py", "EssaiAppli",
-                      icon="ressources/icons/icon.ico", data=["ressources"])
+                      icon="ressources/icons/icon.ico", data=["ressources"],
+                      onedir=onedir)
     assert exe.is_file()
     data = tmp_path / "donnees"
     env = dict(os.environ, **{app.ENV_SMOKE_TEST: "1", paths.ENV_DATA_DIR: str(data)})
