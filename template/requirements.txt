@@ -2,10 +2,11 @@
 # En développement, l'installer depuis sa copie locale :
 #     pip install -e ..\qtsocle
 # Pour figer une version, remplacer par l'adresse du dépôt et son étiquette :
-#     qtsocle @ git+https://github.com/florianmontaut/qtsocle@v0.2.1
+#     qtsocle @ git+https://github.com/florianmontaut/qtsocle@v0.2.2
 
 # Versions de l'environnement de développement (Python 3.11)
 PyQt6==6.4.2
+PyQt6-Qt6==6.4.3
 pyqtgraph==0.13.3
 pyqtdarktheme==2.1.0
 numpy>=1.26,<2

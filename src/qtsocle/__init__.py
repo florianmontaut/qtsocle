@@ -9,4 +9,4 @@ qtsocle : socle commun des applications de bureau PyQt6 / pyqtgraph.
     testing         outils des tests d'interface (sans écran)
     build           construction de l'exécutable (PyInstaller)
 """
-__version__ = "0.2.1"
+__version__ = "0.2.2"
