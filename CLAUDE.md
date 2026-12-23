@@ -50,4 +50,3 @@ Dépôt : https://github.com/florianmontaut/qtsocle (branche `main`).
   `ressources/`). CoolingTool l'utilise.
 - Le patron de librairie de composants (JSON versionné, brouillons, tri / filtre) reste
   dans RLCmeter : à remonter quand CoolingTool aura le sien.
-- Pas encore d'étiquette de version.
