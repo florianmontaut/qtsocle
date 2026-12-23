@@ -8,7 +8,7 @@
 PyQt6==6.4.2
 pyqtgraph==0.13.3
 pyqtdarktheme==2.1.0
-numpy==1.24.3
+numpy>=1.26,<2
 # tests et exécutable
 pytest>=8
 pyinstaller>=6
